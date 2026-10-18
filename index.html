@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>Rambuwani Vhonani Kevin | Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
@@ -15,7 +15,7 @@
             --muted: #5a6280;
         }
         *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-        html { scroll-behavior:smooth; }
+        html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
 
         body {
             background: var(--bg);
@@ -23,6 +23,13 @@
             font-family: 'Rajdhani', sans-serif;
             overflow-x: hidden;
             cursor: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Hide custom cursor on touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            body { cursor: auto; }
+            #cursor-dot, #cursor-ring { display: none; }
         }
 
         /* ── CURSOR ── */
@@ -73,6 +80,7 @@
             color:rgba(0,243,255,0.1); letter-spacing:1px; z-index:5;
             pointer-events:none; line-height:2; writing-mode:vertical-rl;
         }
+        @media (max-width: 600px) { .data-stream { display: none; } }
 
         /* ── LOADER ── */
         #loader {
@@ -112,11 +120,20 @@
         }
         #sfx-btn:hover{ background:rgba(0,243,255,0.08); box-shadow:0 0 18px rgba(0,243,255,0.18); }
         #sfx-btn.off{ color:var(--muted); border-color:rgba(255,255,255,0.08); }
+        @media (max-width: 500px) {
+            #sfx-btn { top: 12px; right: 12px; font-size: 0.6rem; padding: 6px 10px; }
+        }
 
         /* ── HEADER ── */
         header {
             position:relative; z-index:10; text-align:center;
             padding:110px 20px 80px; overflow:hidden;
+        }
+        @media (max-width: 760px) {
+            header { padding: 80px 16px 60px; }
+        }
+        @media (max-width: 400px) {
+            header { padding: 70px 12px 50px; }
         }
         .hdr-ghost {
             position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
@@ -150,6 +167,9 @@
             letter-spacing:7px; text-transform:uppercase;
             animation:fadein 1s 0.25s cubic-bezier(0.23,1,0.32,1) both;
         }
+        @media (max-width: 500px) {
+            .subtitle { letter-spacing: 3px; font-size: 0.65rem; margin-top: 10px; }
+        }
         .subtitle em{ color:var(--magenta); font-style:normal; }
 
         .hdr-line {
@@ -164,12 +184,24 @@
             display:flex; justify-content:center; gap:60px; flex-wrap:wrap;
             margin:44px 0 0; animation:fadein 1s 0.5s cubic-bezier(0.23,1,0.32,1) both;
         }
+        @media (max-width: 600px) {
+            .stats { gap: 30px; margin-top: 32px; }
+        }
+        @media (max-width: 400px) {
+            .stats { gap: 20px; }
+        }
         .stat{ text-align:center; }
         .stat-n{
             font-family:'Orbitron',sans-serif; font-size:2.4rem; font-weight:900;
             color:var(--cyan); display:block; line-height:1;
         }
+        @media (max-width: 500px) {
+            .stat-n { font-size: 1.8rem; }
+        }
         .stat-l{ font-size:0.7rem; color:var(--muted); letter-spacing:4px; text-transform:uppercase; margin-top:4px; display:block; }
+        @media (max-width: 500px) {
+            .stat-l { font-size: 0.6rem; letter-spacing: 2px; }
+        }
 
         /* ── SCROLL HINT ── */
         .scroll-hint {
@@ -177,6 +209,9 @@
             font-family:'Share Tech Mono',monospace; font-size:0.65rem;
             color:var(--muted); letter-spacing:3px; text-transform:uppercase;
             animation:fadein 1s 0.8s both, bounce 2s 2s ease infinite;
+        }
+        @media (max-width: 500px) {
+            .scroll-hint { margin-top: 32px; font-size: 0.58rem; letter-spacing: 2px; }
         }
         .scroll-hint svg{ width:18px; height:18px; fill:none; stroke:var(--cyan); stroke-width:1.5; }
         @keyframes bounce{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
@@ -187,6 +222,21 @@
             position:relative; z-index:10;
             columns:5 220px; column-gap:18px;
         }
+        @media (max-width: 1200px) {
+            .gallery { columns: 4 200px; column-gap: 16px; }
+        }
+        @media (max-width: 992px) {
+            .gallery { columns: 3 180px; column-gap: 16px; }
+        }
+        @media (max-width: 768px) {
+            .gallery { columns: 3 160px; column-gap: 14px; padding: 0 16px 100px; }
+        }
+        @media (max-width: 600px) {
+            .gallery { columns: 2 160px; column-gap: 12px; padding: 0 12px 80px; }
+        }
+        @media (max-width: 400px) {
+            .gallery { columns: 2 140px; column-gap: 10px; padding: 0 10px 70px; }
+        }
 
         .card {
             break-inside:avoid; margin-bottom:18px;
@@ -194,6 +244,12 @@
             cursor:pointer; opacity:0; transform:translateY(28px) scale(0.97);
             transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94),
                         box-shadow 0.4s ease;
+        }
+        @media (max-width: 600px) {
+            .card { margin-bottom: 14px; }
+        }
+        @media (max-width: 400px) {
+            .card { margin-bottom: 12px; }
         }
         .card.on { opacity:1; transform:translateY(0) scale(1); }
 
@@ -231,6 +287,9 @@
             border:1px solid rgba(0,243,255,0.18); padding:2px 7px; border-radius:2px;
             letter-spacing:1px; opacity:0; transform:translateX(8px); transition:all 0.3s;
         }
+        @media (max-width: 500px) {
+            .chip { font-size: 0.5rem; padding: 1px 5px; top: 6px; right: 6px; }
+        }
         .card:hover .chip{ opacity:1; transform:translateX(0); }
 
         .label{
@@ -239,12 +298,21 @@
             background:linear-gradient(to top,rgba(2,4,9,0.97) 0%,rgba(2,4,9,0.6) 55%,transparent 100%);
             transform:translateY(102%); transition:transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
         }
+        @media (max-width: 500px) {
+            .label { padding: 28px 10px 8px; }
+        }
         .card:hover .label{ transform:translateY(0); }
         .label-name{
             font-family:'Share Tech Mono',monospace; font-size:0.72rem;
             color:var(--cyan); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
         }
+        @media (max-width: 500px) {
+            .label-name { font-size: 0.6rem; }
+        }
         .label-type{ font-size:0.62rem; color:var(--muted); letter-spacing:2px; text-transform:uppercase; margin-top:3px; display:block; }
+        @media (max-width: 500px) {
+            .label-type { font-size: 0.5rem; letter-spacing: 1px; margin-top: 1px; }
+        }
 
         /* ── LIGHTBOX ── */
         #lb{
@@ -258,6 +326,9 @@
             box-shadow:0 0 80px rgba(0,243,255,0.18),0 0 150px rgba(188,19,254,0.1);
             transform:scale(0.88); transition:transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
         }
+        @media (max-width: 600px) {
+            #lb-img { max-width: 94vw; max-height: 78vh; }
+        }
         #lb.open #lb-img{ transform:scale(1); }
         .lb-x{
             position:absolute; top:22px; right:28px;
@@ -265,11 +336,17 @@
             cursor:pointer; background:none; border:none; transition:all 0.3s;
             text-shadow:0 0 18px var(--cyan);
         }
+        @media (max-width: 500px) {
+            .lb-x { top: 12px; right: 16px; font-size: 1.2rem; }
+        }
         .lb-x:hover{ transform:rotate(90deg) scale(1.2); color:var(--magenta); }
         .lb-nav{
             position:absolute; top:50%; transform:translateY(-50%);
             font-family:'Orbitron',sans-serif; font-size:2rem; color:rgba(0,243,255,0.35);
             background:none; border:none; cursor:pointer; padding:18px; transition:all 0.3s;
+        }
+        @media (max-width: 500px) {
+            .lb-nav { font-size: 1.6rem; padding: 10px; }
         }
         .lb-nav:hover{ color:var(--cyan); text-shadow:0 0 20px var(--cyan); }
         .lb-nav.prev{ left:8px; }
@@ -279,10 +356,16 @@
             font-family:'Share Tech Mono',monospace; font-size:0.7rem;
             color:var(--muted); letter-spacing:3px;
         }
+        @media (max-width: 500px) {
+            #lb-ctr { top: 12px; left: 16px; font-size: 0.6rem; }
+        }
         #lb-cap{
             position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
             font-family:'Share Tech Mono',monospace; font-size:0.78rem;
             color:var(--cyan); letter-spacing:2px; white-space:nowrap;
+        }
+        @media (max-width: 500px) {
+            #lb-cap { font-size: 0.65rem; letter-spacing: 1px; bottom: 12px; }
         }
 
         /* ── WHATSAPP ── */
@@ -296,8 +379,17 @@
             animation:wapulse 2.5s infinite, waenter 0.8s 2.5s cubic-bezier(0.34,1.56,0.64,1) both;
             transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
         }
+        @media (max-width: 600px) {
+            #wa { bottom: 16px; right: 16px; width: 52px; height: 52px; }
+        }
+        @media (max-width: 400px) {
+            #wa { bottom: 12px; right: 12px; width: 48px; height: 48px; }
+        }
         #wa:hover{ transform:scale(1.14); }
         #wa svg{ width:34px; height:34px; fill:#fff; }
+        @media (max-width: 600px) {
+            #wa svg { width: 26px; height: 26px; }
+        }
         @keyframes wapulse{ 0%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)} 70%{box-shadow:0 0 0 18px rgba(37,211,102,0)} 100%{box-shadow:0 0 0 0 rgba(37,211,102,0)} }
         @keyframes waenter{ from{transform:scale(0) rotate(-200deg);opacity:0} to{transform:scale(1) rotate(0);opacity:1} }
         .wa-tip{
@@ -307,6 +399,9 @@
             font-size:0.72rem; letter-spacing:1px; padding:8px 14px; border-radius:4px;
             white-space:nowrap; opacity:0; pointer-events:none;
             transition:opacity 0.3s, transform 0.3s;
+        }
+        @media (max-width: 600px) {
+            .wa-tip { display: none; }
         }
         #wa:hover .wa-tip{ opacity:1; transform:translateY(-50%) translateX(0); }
         .wa-tip::after{
@@ -321,12 +416,18 @@
             font-family:'Share Tech Mono',monospace; font-size:0.68rem;
             color:var(--muted); letter-spacing:3px;
         }
+        @media (max-width: 600px) {
+            footer { font-size: 0.58rem; letter-spacing: 1.5px; padding: 24px 12px; }
+        }
         footer span{ color:var(--cyan); }
 
-        /* RESPONSIVE */
-        @media(max-width:1100px){ .gallery{columns:4 180px;} }
-        @media(max-width:760px) { .gallery{columns:3 150px;column-gap:12px;} .card{margin-bottom:12px;} }
-        @media(max-width:500px) { .gallery{columns:2 130px;column-gap:10px;} #wa{bottom:18px;right:18px;width:56px;height:56px;} }
+        /* ── RESPONSIVE HELPERS ── */
+        @media (max-width: 1100px) { .gallery { columns: 4 200px; } }
+        @media (max-width: 900px)  { .gallery { columns: 3 180px; } }
+        @media (max-width: 760px)  { .gallery { columns: 3 160px; column-gap: 14px; } .card { margin-bottom: 14px; } }
+        @media (max-width: 600px)  { .gallery { columns: 2 160px; column-gap: 12px; } }
+        @media (max-width: 500px)  { .gallery { columns: 2 140px; column-gap: 10px; } #wa { bottom: 14px; right: 14px; width: 50px; height: 50px; } }
+        @media (max-width: 400px)  { .gallery { columns: 2 130px; column-gap: 8px; } }
     </style>
 </head>
 <body>
@@ -515,6 +616,152 @@
         <div class="sweep"></div><div class="chip">#015</div>
         <div class="label">
             <span class="label-name">WhatsApp Image 2026-04-26 #10</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <!-- ── NEW 1:1 SQUARE IMAGES ── -->
+
+    <div class="card">
+        <img src="1 (2).jpeg" alt="1 (2)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#016</div>
+        <div class="label">
+            <span class="label-name">1 (2).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (4).jpeg" alt="1 (4)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#017</div>
+        <div class="label">
+            <span class="label-name">1 (4).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (8).jpeg" alt="1 (8)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#018</div>
+        <div class="label">
+            <span class="label-name">1 (8).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (10).jpeg" alt="1 (10)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#019</div>
+        <div class="label">
+            <span class="label-name">1 (10).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (11).jpeg" alt="1 (11)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#020</div>
+        <div class="label">
+            <span class="label-name">1 (11).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (13).jpeg" alt="1 (13)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#021</div>
+        <div class="label">
+            <span class="label-name">1 (13).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (21).jpeg" alt="1 (21)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#022</div>
+        <div class="label">
+            <span class="label-name">1 (21).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (22).jpeg" alt="1 (22)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#023</div>
+        <div class="label">
+            <span class="label-name">1 (22).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (23).jpeg" alt="1 (23)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#024</div>
+        <div class="label">
+            <span class="label-name">1 (23).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (24).jpeg" alt="1 (24)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#025</div>
+        <div class="label">
+            <span class="label-name">1 (24).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (25).jpeg" alt="1 (25)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#026</div>
+        <div class="label">
+            <span class="label-name">1 (25).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="1 (26).jpeg" alt="1 (26)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#027</div>
+        <div class="label">
+            <span class="label-name">1 (26).jpeg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="3 (1).jpg" alt="3 (1)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#028</div>
+        <div class="label">
+            <span class="label-name">3 (1).jpg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="3 (2).jpg" alt="3 (2)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#029</div>
+        <div class="label">
+            <span class="label-name">3 (2).jpg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="3 (3).jpg" alt="3 (3)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#030</div>
+        <div class="label">
+            <span class="label-name">3 (3).jpg</span>
+            <span class="label-type">Design Project</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="3 (4).jpg" alt="3 (4)" style="aspect-ratio:1/1; object-fit:cover;">
+        <div class="sweep"></div><div class="chip">#031</div>
+        <div class="label">
+            <span class="label-name">3 (4).jpg</span>
             <span class="label-type">Design Project</span>
         </div>
     </div>
